@@ -6,27 +6,26 @@ import route from "./routes/userRouter.js"
 import cors from "cors"
 
 const app = express();
+dotenv.config();
 app.use(bodyParser.json());
 app.use(cors({
-    origin: "http://localhost:3001"
+    origin: process.env.CORS_ORIGIN
 }));
-dotenv.config();
 
 const PORT = process.env.PORT || 7000;
 const MONGOURL = process.env.MONGO_URL;
 
-mongoose 
-        .connect(MONGOURL)
-        .then(() =>{
-            console.log("DB connected successfully.")
-            app.listen(PORT, ()=>{
-                console.log(`Server is running on port : ${PORT} `);
-            });
-        })
-        .catch((error) => console.log(error));
+mongoose
+    .connect(MONGOURL)
+    .then(() => {
+        console.log("DB connected successfully.")
+        app.listen(PORT, () => {
+            console.log(`Server is running on port : ${PORT} `);
+        });
+    })
+    .catch((error) => console.log(error));
 
 app.use("/api", route);
 
 
 
-        

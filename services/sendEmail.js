@@ -5,12 +5,14 @@ const transporter = nodemailer.createTransport({
   service: "gmail", 
   auth: {
     user: "shrutilg3101998@gmail.com",
-    pass: "ktoqkcyidpiaoldi", // Pro-tip: Remove the spaces
+    pass: process.env.GOOGLE_OUATH_PASSWORD
+
   },
 });
 
 const sendEmail = async (toAddress, name) => {
   try {
+    console.log("rocess.env.GOOGLE_OUATH_PASSWORD", rocess.env.GOOGLE_OUATH_PASSWORD)
     const info = await transporter.sendMail({
       from: '"Shruti L G" <shrutilg3101998@gmail.com>',
       to: toAddress,
